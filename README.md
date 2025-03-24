@@ -45,13 +45,11 @@ Ein eigener **AuthService** kümmert sich um **Login, Token-Generierung, Passwor
 
 ---
 
-## 🚀 Empfehlung für dein Rust-Microservice-Backend
-Da du **Microservices in Rust** umsetzen möchtest, empfehle ich **einen separaten AuthService**, weil:
+## 🚀 Empfehlung
+**Separater AuthService**, weil:
 - Rust ist **schnell & effizient**, also ist die zusätzliche Latenz durch einen AuthService minimal.
 - Dein System bleibt **erweiterbar** für OAuth, SSO, MFA.
 - Du kannst AuthService & UserService **unabhängig skalieren**.
-
-📌 **Aber:** Falls deine Anwendung klein bleibt oder Auth nicht komplex wird, kannst du es zunächst in den **UserService integrieren** und später auslagern.
 
 ---
 
@@ -123,7 +121,4 @@ Da du **Microservices in Rust** umsetzen möchtest, empfehle ich **einen separat
 ✔ **Erweiterbarkeit**: Später OAuth2 / MFA einfach nachrüstbar  
 
 ---
-
-## 🚀 Nächste Schritte
-- **Soll ich dir Rust-Code für JWT-Auth und User-API schreiben?** 😊
 
