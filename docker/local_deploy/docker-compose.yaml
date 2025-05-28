@@ -1,0 +1,33 @@
+# awesome compose: https://github.com/docker/awesome-compose
+name: auth-microservice-local
+
+services:
+  db:
+    image: postgres:latest
+    container_name: auth_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: db_pw
+      POSTGRES_DB: auth_db
+    ports:
+      - "5431:5432"
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "user" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  app:
+    image: auth-service:v0.8.0
+    ports:
+      - "8020:8020"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=auth_db
+      - DB_USER=admin
+      - DB_PASSWORD=db_pw
+    depends_on:
+      db:
+        condition: service_healthy

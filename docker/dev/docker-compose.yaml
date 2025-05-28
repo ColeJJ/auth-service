@@ -1,0 +1,14 @@
+# awesome compose: https://github.com/docker/awesome-compose
+name: auth-microservice
+
+services:
+  db:
+    image: postgres:latest
+    container_name: auth_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: db_pw
+      POSTGRES_DB: auth_db
+    ports:
+      - "5431:5432"

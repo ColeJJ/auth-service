@@ -5,7 +5,9 @@ edition = "2024"
 
 [dependencies]
 axum = { version = "0.8.4" }
-tokio = { version = "1.45.1", features = ["rt-multi-thread"] }
-sqlx = { version = "0.8.6" }
+tokio = { version = "1.44.2", features = ["macros", "rt-multi-thread"] }
+sqlx = { version = "0.8.5", features = ["runtime-tokio", "tls-rustls", "postgres", "uuid"] }
+uuid = { version = "1.16.0", features = ["serde"] }
 serde = { version = "1.0.219", features = ["derive"] }
 thiserror = { version = "2.0.12" }
+dotenv = { version = "0.15.0" }
