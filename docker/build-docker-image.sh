@@ -1,0 +1,1 @@
+docker build --tag auth-service:v0.8.0 ./../.
