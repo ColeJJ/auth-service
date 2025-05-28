@@ -1,3 +1,7 @@
+mod api;
+mod utils;
+mod models;
+
 use axum::Router;
 use axum::routing::get;
 
