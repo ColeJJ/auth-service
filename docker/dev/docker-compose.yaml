@@ -1,5 +1,5 @@
 # awesome compose: https://github.com/docker/awesome-compose
-name: auth-microservice
+name: auth-microservice-dev
 
 services:
   db:
