@@ -26,6 +26,7 @@ services:
 
   app:
     image: git.fh-muenster.de:4567/fep-intelligente-parkplatzvermittlung/microservices/auth-service:latest
+    pull_policy: always
     ports:
       - "8020:8020"
     environment:
