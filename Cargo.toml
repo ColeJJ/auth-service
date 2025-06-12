@@ -5,9 +5,15 @@ edition = "2024"
 
 [dependencies]
 axum = { version = "0.8.4" }
+axum-macros = { version = "0.5.0" }
+axum-extra = { version = "0.10.1", features = ["typed-header"] }
 tokio = { version = "1.44.2", features = ["macros", "rt-multi-thread"] }
 sqlx = { version = "0.8.5", features = ["runtime-tokio", "tls-rustls", "postgres", "uuid"] }
-uuid = { version = "1.16.0", features = ["serde"] }
 serde = { version = "1.0.219", features = ["derive"] }
 thiserror = { version = "2.0.12" }
-dotenv = { version = "0.15.0" }
+jsonwebtoken = { version = "9.3.1" }
+reqwest = { version = "0.12.17", features = ["json"] }
+sha2 = { version = "0.10.9" }
+hex = { version = "0.4.3" }
+redis = { version = "0.32.0" }
+random-string = { version = "1.1.0" }
