@@ -35,6 +35,13 @@ services:
       - DB_NAME=auth_db
       - DB_USER=admin
       - DB_PASSWORD=db_pw
+      - USER_SERVICE_URL=http://user-microservice-app-1:8000
+      - REDIS_URL=redis://redis/
     depends_on:
       db:
         condition: service_healthy
+
+networks:
+  default:
+    name: user-auth-net
+    external: true
