@@ -29,7 +29,9 @@ pub async fn login(
     let req = _state
         .http_client
         .get(format!(
-            "http://localhost:8000/api/v1/getAuthInfo?username={}",
+            "{}/api/v1/getAuthInfo?username={}",
+            std::env::var("USER_SERVICE_URL")
+                .unwrap_or_else(|_| "http://localhost:8000".to_string()),
             body.username
         ))
         .send()

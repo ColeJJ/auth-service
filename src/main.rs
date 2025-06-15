@@ -18,8 +18,10 @@ struct ServiceState {
 async fn main() -> Result<(), sqlx::Error> {
     let service_state = Arc::new(ServiceState {
         http_client: reqwest::Client::new(),
-        redis_client: redis::Client::open("redis://127.0.0.1/")
-            .expect("Could not connect to redis client."),
+        redis_client: redis::Client::open(
+            std::env::var("REDIS_URL").unwrap_or_else(|_| "redis://127.0.0.1/".to_string()),
+        )
+        .expect("Could not connect to redis client."),
         jwt_secret: "secret".to_string(),
     });
 
