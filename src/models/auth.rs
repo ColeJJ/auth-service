@@ -100,6 +100,8 @@ impl FromRequestParts<Arc<ServiceState>> for OptionalToken {
 pub struct AuthInfo {
     pub username: String,
     pub password: String,
+    pub email: String,
+    pub name: String,
 }
 
 #[derive(Debug, Deserialize)]
